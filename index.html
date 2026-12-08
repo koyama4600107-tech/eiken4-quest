@@ -1,0 +1,3116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>英検4級 ヒーロークエスト</title>
+  <style>
+    /* =========================================================================
+       BASE RESET & SAFE RESPONSIVE TOKENS (100% Self-Contained, Zero CDN)
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --bg-page: #eef2ff;
+      --bg-card: #ffffff;
+      --navy-950: #0f172a;
+      --navy-900: #1e293b;
+      --navy-800: #1e3a8a;
+      --blue-600: #2563eb;
+      --blue-500: #3b82f6;
+      --blue-100: #dbeafe;
+      --blue-50: #eff6ff;
+      --green-600: #16a34a;
+      --green-500: #22c55e;
+      --green-100: #dcfce7;
+      --green-50: #f0fdf4;
+      --red-600: #dc2626;
+      --red-500: #ef4444;
+      --red-100: #fee2e2;
+      --red-50: #fef2f2;
+      --amber-500: #f59e0b;
+      --amber-400: #fbbf24;
+      --amber-100: #fef3c7;
+      --purple-600: #7c3aed;
+      --slate-800: #1e293b;
+      --slate-600: #475569;
+      --slate-400: #94a3b8;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-card: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #e0e7ff 0%, #f8fafc 55%, #dbeafe 100%);
+      color: var(--slate-800);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Strict SVG safeguard so no SVG can ever expand or block clicks */
+    svg {
+      display: inline-block;
+      vertical-align: middle;
+      max-width: 100%;
+      max-height: 100%;
+      flex-shrink: 0;
+      pointer-events: none;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    /* =========================================================================
+       TOP STICKY HEADER BAR (Height: 52px)
+       ========================================================================= */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 52px;
+      width: 100%;
+      background: linear-gradient(90deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 10px;
+    }
+
+    .header-inner {
+      width: 100%;
+      max-width: 640px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .hdr-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .hdr-btn:active {
+      transform: scale(0.95);
+    }
+
+    .hdr-btn.off {
+      background: rgba(239, 68, 68, 0.28);
+      border-color: rgba(252, 165, 165, 0.5);
+      color: #fecaca;
+    }
+
+    .hdr-gear {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+
+    /* =========================================================================
+       MAIN APP CONTAINER
+       ========================================================================= */
+    .app-container {
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 12px 12px 44px;
+    }
+
+    /* =========================================================================
+       HOME SCREEN: HERO STATUS CARD
+       ========================================================================= */
+    .hero-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 16px;
+      margin-bottom: 14px;
+      border: 2px solid #dbeafe;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-top-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hero-avatar-box {
+      width: 84px;
+      height: 84px;
+      border-radius: 20px;
+      background: radial-gradient(circle at 50% 35%, #dbeafe 0%, #eff6ff 70%, #c7d2fe 100%);
+      border: 2px solid #93c5fd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      animation: heroFloat 2.6s ease-in-out infinite;
+    }
+
+    .hero-avatar-box.pinch {
+      background: radial-gradient(circle at 50% 35%, #fee2e2 0%, #fef2f2 75%);
+      border-color: #fca5a5;
+      animation: heroWobble 0.9s ease-in-out infinite;
+    }
+
+    .hero-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .stage-pill {
+      display: inline-block;
+      background: linear-gradient(90deg, #2563eb, #4f46e5);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    .hero-name {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--navy-950);
+      line-height: 1.25;
+    }
+
+    .hero-skill {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue-600);
+      margin-top: 2px;
+    }
+
+    .hp-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--slate-600);
+    }
+
+    .hearts-display {
+      letter-spacing: 2px;
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .heart-full { color: #ef4444; }
+    .heart-empty { color: #cbd5e1; }
+
+    .xp-section {
+      margin-top: 12px;
+      background: var(--slate-100);
+      border-radius: 12px;
+      padding: 8px 12px;
+    }
+
+    .xp-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--slate-600);
+      margin-bottom: 5px;
+    }
+
+    .xp-bar-bg {
+      width: 100%;
+      height: 10px;
+      background: #cbd5e1;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .xp-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 7px 6px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--navy-800);
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--slate-600);
+    }
+
+    .dex-open-btn {
+      width: 100%;
+      margin-top: 12px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #93c5fd;
+      background: var(--blue-50);
+      color: var(--navy-800);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .dex-open-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* =========================================================================
+       HOME SCREEN: QUEST MODE SELECTION BUTTONS
+       ========================================================================= */
+    .section-heading {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--navy-950);
+      margin: 6px 2px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .quest-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quest-btn {
+      width: 100%;
+      text-align: left;
+      border: none;
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      background: var(--bg-card);
+      box-shadow: var(--shadow-card);
+      border: 2px solid var(--slate-200);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.12s, box-shadow 0.15s;
+    }
+
+    .quest-btn:active {
+      transform: scale(0.98);
+    }
+
+    .quest-btn.featured {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #4f46e5 100%);
+      color: #ffffff;
+      border: 2px solid #fbbf24;
+      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.28);
+    }
+
+    .quest-btn-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .quest-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+      background: var(--amber-400);
+      color: var(--navy-950);
+    }
+
+    .quest-btn:not(.featured) .quest-badge {
+      background: var(--blue-100);
+      color: var(--navy-800);
+    }
+
+    .quest-btn.weakness .quest-badge {
+      background: var(--red-100);
+      color: var(--red-600);
+    }
+
+    .quest-title {
+      font-size: 15px;
+      font-weight: 900;
+      line-height: 1.3;
+    }
+
+    .quest-desc {
+      font-size: 12px;
+      margin-top: 3px;
+      opacity: 0.88;
+    }
+
+    .quest-arrow {
+      font-size: 20px;
+      font-weight: 900;
+      opacity: 0.85;
+    }
+
+    /* =========================================================================
+       QUIZ SCREEN: STICKY BATTLE ARENA (Stays visible while scrolling!)
+       ========================================================================= */
+    .sticky-battle-arena {
+      position: sticky;
+      top: 52px;
+      z-index: 30;
+      height: 124px;
+      background: linear-gradient(180deg, #0f172a 0%, #1e293b 65%, #1e3a8a 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.32);
+      border: 1.5px solid #3b82f6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      overflow: hidden;
+    }
+
+    .sticky-battle-arena.shake {
+      animation: arenaShake 0.42s ease;
+    }
+
+    .fighter-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 38%;
+      min-width: 0;
+    }
+
+    .fighter-sprite {
+      width: 64px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s;
+    }
+
+    .fighter-sprite.attack-right {
+      animation: heroAttack 0.45s ease;
+    }
+
+    .fighter-sprite.hit-flash {
+      animation: enemyHit 0.45s ease;
+    }
+
+    .fighter-sprite.defeated {
+      opacity: 0.32;
+      transform: scale(0.8) rotate(14deg);
+      filter: grayscale(100%);
+    }
+
+    .fighter-name-tag {
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+      margin-top: 2px;
+    }
+
+    .arena-hearts {
+      font-size: 12px;
+      letter-spacing: 1px;
+      line-height: 1.1;
+    }
+
+    .enemy-hp-track {
+      width: 82px;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 3px;
+    }
+
+    .enemy-hp-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #ef4444, #f97316);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .arena-center {
+      width: 24%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .vs-badge {
+      background: linear-gradient(135deg, #f59e0b, #dc2626);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1.5px solid #fde047;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .combo-badge {
+      margin-top: 5px;
+      font-size: 11px;
+      font-weight: 900;
+      color: #fde047;
+      background: rgba(251, 191, 36, 0.18);
+      padding: 1px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .float-fx {
+      position: absolute;
+      top: -18px;
+      font-size: 13px;
+      font-weight: 900;
+      white-space: nowrap;
+      padding: 2px 8px;
+      border-radius: 999px;
+      animation: floatUpFade 1s ease forwards;
+      pointer-events: none;
+    }
+
+    .float-fx.dmg {
+      background: #fef08a;
+      color: #b45309;
+    }
+
+    .float-fx.hurt {
+      background: #fee2e2;
+      color: #dc2626;
+    }
+
+    /* =========================================================================
+       QUIZ SCREEN: SCROLLABLE QUESTION CARD
+       ========================================================================= */
+    .question-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 16px;
+      border: 1.5px solid var(--slate-200);
+      position: relative;
+    }
+
+    .q-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .q-cat-badge {
+      background: var(--blue-100);
+      color: var(--navy-800);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .q-progress-text {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--slate-600);
+    }
+
+    .home-back-btn {
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      color: var(--slate-600);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Pre-Answer Audio Button (Spoiler-free) */
+    .prompt-audio-row {
+      margin-bottom: 12px;
+    }
+
+    .prompt-audio-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--blue-50);
+      border: 1.5px solid #93c5fd;
+      color: var(--navy-800);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .prompt-audio-btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .prompt-audio-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      background: var(--slate-100);
+      border-color: var(--slate-200);
+      color: var(--slate-400);
+    }
+
+    .q-prompt-box {
+      background: #f8fafc;
+      border: 1.5px solid var(--slate-200);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .q-en-text {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy-950);
+      line-height: 1.5;
+      letter-spacing: 0.01em;
+    }
+
+    .q-dialogue-line {
+      margin-bottom: 6px;
+    }
+
+    .q-dialogue-line:last-child {
+      margin-bottom: 0;
+    }
+
+    .q-ja-hint {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--slate-600);
+    }
+
+    /* =========================================================================
+       LARGE "◯" (GREEN) & "✕" (RED) POPUP STAMP
+       ========================================================================= */
+    .stamp-banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      animation: stampPop 0.35s cubic-bezier(0.18, 1.35, 0.4, 1) forwards;
+    }
+
+    .stamp-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      color: #ffffff;
+      font-weight: 900;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    }
+
+    .stamp-pill.correct {
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      border: 3px solid #bbf7d0;
+    }
+
+    .stamp-pill.wrong {
+      background: linear-gradient(135deg, #dc2626, #ef4444);
+      border: 3px solid #fecaca;
+    }
+
+    .stamp-symbol {
+      font-size: 28px;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .stamp-word {
+      font-size: 20px;
+      letter-spacing: 0.04em;
+    }
+
+    /* =========================================================================
+       4-CHOICE & DIALOGUE BUTTONS WITH RIGHT-SIDE "◯" / "✕" BADGE
+       ========================================================================= */
+    .choices-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      min-height: 52px;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy-950);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    }
+
+    .choice-btn:active:not(:disabled) {
+      transform: scale(0.98);
+      background: var(--blue-50);
+      border-color: var(--blue-500);
+    }
+
+    .choice-btn:disabled {
+      cursor: default;
+    }
+
+    .choice-btn.ans-correct {
+      background: var(--green-50);
+      border-color: var(--green-600);
+      color: #14532d;
+    }
+
+    .choice-btn.ans-wrong {
+      background: var(--red-50);
+      border-color: var(--red-600);
+      color: #7f1d1d;
+    }
+
+    .choice-btn.ans-dim {
+      opacity: 0.55;
+    }
+
+    .choice-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .choice-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--slate-100);
+      color: var(--slate-600);
+      font-size: 12px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mark-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 900;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .mark-badge.maru {
+      background: var(--green-600);
+    }
+
+    .mark-badge.batsu {
+      background: var(--red-600);
+    }
+
+    /* =========================================================================
+       WORD ORDERING (SCRAMBLE) MODE
+       ========================================================================= */
+    .order-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .order-answer-box {
+      flex: 1;
+      min-height: 62px;
+      background: #f8fafc;
+      border: 2px dashed #93c5fd;
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .order-answer-box.ok {
+      background: var(--green-50);
+      border: 2px solid var(--green-600);
+    }
+
+    .order-answer-box.ng {
+      background: var(--red-50);
+      border: 2px solid var(--red-600);
+    }
+
+    .order-placeholder {
+      color: var(--slate-400);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .word-chip {
+      background: #ffffff;
+      border: 2px solid #3b82f6;
+      color: var(--navy-950);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(37, 99, 235, 0.12);
+      transition: transform 0.1s, opacity 0.15s;
+    }
+
+    .word-chip:active:not(:disabled) {
+      transform: scale(0.94);
+    }
+
+    .word-chip.selected {
+      background: var(--blue-600);
+      color: #ffffff;
+      border-color: var(--navy-800);
+    }
+
+    .word-chip.used {
+      opacity: 0.25;
+      pointer-events: none;
+    }
+
+    .word-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .order-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* =========================================================================
+       SPELLING INPUT MODE
+       ========================================================================= */
+    .spell-hint-card {
+      background: var(--amber-100);
+      border: 1.5px solid #fcd34d;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .spell-meaning {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--navy-950);
+      margin-bottom: 4px;
+    }
+
+    .spell-sentence {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--slate-800);
+    }
+
+    .spell-letter-count {
+      font-size: 12px;
+      font-weight: 800;
+      color: #b45309;
+      margin-top: 4px;
+    }
+
+    .spell-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .spell-input {
+      flex: 1;
+      height: 52px;
+      border: 2.5px solid #3b82f6;
+      border-radius: 14px;
+      padding: 0 14px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy-950);
+      background: #ffffff;
+      outline: none;
+      letter-spacing: 0.04em;
+    }
+
+    .spell-input:focus {
+      border-color: var(--navy-800);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    }
+
+    .spell-input.ok {
+      border-color: var(--green-600);
+      background: var(--green-50);
+      color: #14532d;
+    }
+
+    .spell-input.ng {
+      border-color: var(--red-600);
+      background: var(--red-50);
+      color: #7f1d1d;
+    }
+
+    .spell-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* =========================================================================
+       SHARED ACTION BUTTONS
+       ========================================================================= */
+    .btn-primary {
+      flex: 1;
+      min-height: 48px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 900;
+      padding: 12px 16px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+      transition: transform 0.1s, opacity 0.15s;
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      min-height: 48px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      background: #ffffff;
+      color: var(--slate-800);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 10px 14px;
+      cursor: pointer;
+    }
+
+    .btn-secondary:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    /* =========================================================================
+       POST-ANSWER EXPLANATION & FULL ANSWER AUDIO
+       ========================================================================= */
+    .explanation-box {
+      margin-top: 16px;
+      border-radius: 16px;
+      padding: 14px;
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      animation: fadeSlideUp 0.25s ease;
+    }
+
+    .explanation-box.correct {
+      background: var(--green-50);
+      border-color: #86efac;
+    }
+
+    .explanation-box.wrong {
+      background: var(--red-50);
+      border-color: #fca5a5;
+    }
+
+    .correct-answer-reveal {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--navy-950);
+      margin-bottom: 8px;
+      padding: 8px 10px;
+      background: #ffffff;
+      border-radius: 10px;
+      border: 1px solid var(--slate-200);
+    }
+
+    .point-title {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--navy-800);
+      margin-bottom: 3px;
+    }
+
+    .point-body {
+      font-size: 13px;
+      color: var(--slate-800);
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+
+    .full-audio-btn {
+      width: 100%;
+      min-height: 46px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 900;
+      padding: 10px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.28);
+    }
+
+    .full-audio-btn:active {
+      transform: scale(0.98);
+    }
+
+    .next-btn {
+      width: 100%;
+      min-height: 50px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .next-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* =========================================================================
+       SUMMARY / RESULT SCREEN
+       ========================================================================= */
+    .result-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 22px 16px;
+      text-align: center;
+      border: 2px solid #93c5fd;
+    }
+
+    .result-title {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--navy-950);
+      margin: 10px 0 6px;
+    }
+
+    .result-score {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--blue-600);
+      margin: 8px 0;
+    }
+
+    .result-xp {
+      display: inline-block;
+      background: var(--amber-100);
+      color: #b45309;
+      font-size: 14px;
+      font-weight: 900;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    /* =========================================================================
+       MODALS (Settings, Hero Dex, Level Up, Game Over)
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.68);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+      animation: stampPop 0.25s ease;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--navy-950);
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: var(--slate-100);
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .settings-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .setting-action-btn {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--slate-200);
+      background: #f8fafc;
+      color: var(--navy-950);
+      font-size: 14px;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .setting-action-btn:active {
+      background: var(--blue-50);
+    }
+
+    .setting-action-btn.danger {
+      background: var(--red-50);
+      border-color: #fecaca;
+      color: var(--red-600);
+    }
+
+    .dex-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px;
+      border-radius: 14px;
+      border: 1.5px solid var(--slate-200);
+      margin-bottom: 9px;
+      background: #f8fafc;
+    }
+
+    .dex-item.unlocked {
+      background: var(--blue-50);
+      border-color: #93c5fd;
+    }
+
+    .dex-item.locked {
+      opacity: 0.58;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 80;
+      background: rgba(15, 23, 42, 0.94);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =========================================================================
+       KEYFRAME ANIMATIONS
+       ========================================================================= */
+    @keyframes heroFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes heroWobble {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(3deg); }
+    }
+
+    @keyframes heroAttack {
+      0% { transform: translateX(0) scale(1); }
+      40% { transform: translateX(34px) scale(1.15); }
+      100% { transform: translateX(0) scale(1); }
+    }
+
+    @keyframes enemyHit {
+      0%, 100% { transform: translateX(0); filter: brightness(1); }
+      30% { transform: translateX(12px) rotate(10deg); filter: brightness(2); }
+      65% { transform: translateX(-8px); }
+    }
+
+    @keyframes arenaShake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+
+    @keyframes stampPop {
+      0% { opacity: 0; transform: scale(0.7); }
+      70% { opacity: 1; transform: scale(1.06); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes floatUpFade {
+      0% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-22px); }
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================================
+       TOP STICKY HEADER BAR
+       ========================================================================= -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-title" onclick="goHome()" title="ホームへもどる">
+        <span>🛡️</span>
+        <span>英検4級 ヒーロークエスト</span>
+      </div>
+      <div class="header-controls">
+        <button id="btn-speed" class="hdr-btn" onclick="toggleSpeed()">速度: ふつう (1.0x)</button>
+        <button id="btn-se" class="hdr-btn" onclick="toggleSound()">効果音: ON</button>
+        <button class="hdr-btn hdr-gear" onclick="openModal('modal-settings')" aria-label="設定">⚙</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       MAIN APP ROOT
+       ========================================================================= -->
+  <main id="app-root" class="app-container"></main>
+
+  <!-- =========================================================================
+       MODALS (Settings / Evolution Dex / LevelUp / Down)
+       ========================================================================= -->
+  <div id="modal-settings" class="modal-backdrop" onclick="closeModalOnBg(event, 'modal-settings')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span class="modal-title">⚙ 設定・サウンド試聴・お試し機能</span>
+        <button class="modal-close" onclick="closeModal('modal-settings')">✕</button>
+      </div>
+      <div class="settings-stack">
+        <button class="setting-action-btn" onclick="playLevelUpFanfare(false); showToast('🎺 レベルアップ音を再生しました！')">
+          <span>🎺 レベルアップ音を聴く</span><span>▶</span>
+        </button>
+        <button class="setting-action-btn" onclick="playLevelUpFanfare(true); showToast('👑 進化ファンファーレを再生しました！')">
+          <span>👑 進化ファンファーレを聴く</span><span>▶</span>
+        </button>
+        <button class="setting-action-btn" onclick="debugAddXp()">
+          <span>⚡ お試しレベルアップ (+40 XP)</span><span>+40</span>
+        </button>
+        <button class="setting-action-btn" onclick="restoreFullHp()">
+          <span>💊 ヒーローHP全回復</span><span>♥×5</span>
+        </button>
+        <button class="setting-action-btn danger" onclick="confirmResetProgress()">
+          <span>🔄 データリセット</span><span>初期化</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-dex" class="modal-backdrop" onclick="closeModalOnBg(event, 'modal-dex')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span class="modal-title">📖 ヒーロー進化図鑑（全5段階）</span>
+        <button class="modal-close" onclick="closeModal('modal-dex')">✕</button>
+      </div>
+      <div id="dex-list-container"></div>
+    </div>
+  </div>
+
+  <div id="modal-popup" class="modal-backdrop" onclick="closeModalOnBg(event, 'modal-popup')">
+    <div class="modal-box" id="popup-content" style="text-align:center;"></div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /* =========================================================================
+       1. HERO EVOLUTION STAGES & EXPLICIT FIXED-SIZE SVG ARTWORK
+       ========================================================================= */
+    const HERO_STAGES = [
+      {
+        stage: 1,
+        minLv: 1,
+        maxLv: 2,
+        name: 'みならいレンジャー',
+        skill: '必殺技：スパーク・スラッシュ',
+        desc: 'タマゴの殻ヘルメットをかぶった元気いっぱいの見習い戦士！英検4級合格への冒険が始まる！'
+      },
+      {
+        stage: 2,
+        minLv: 3,
+        maxLv: 4,
+        name: 'ライトニングナイト',
+        skill: '必殺技：サンダー・ブレイド',
+        desc: '青いマントと稲妻の剣を授かった正義の騎士！文法問題もスピード撃破！'
+      },
+      {
+        stage: 3,
+        minLv: 5,
+        maxLv: 6,
+        name: 'ブレイブマスター',
+        skill: '必殺技：ブレイジング・ウイング',
+        desc: '炎の翼と黄金の鎧をまとった熟練ヒーロー！難しいスペルも恐れずに立ち向かう！'
+      },
+      {
+        stage: 4,
+        minLv: 7,
+        maxLv: 9,
+        name: 'ギャラクシーガーディアン',
+        skill: '必殺技：スターライト・シールド',
+        desc: '宇宙の星と光の盾を持つ守護神！英検4級合格ラインを突破する実力者！'
+      },
+      {
+        stage: 5,
+        minLv: 10,
+        maxLv: 999,
+        name: 'レジェンド・英検4級マスター',
+        skill: '究極奥義：レインボー・ビクトリー',
+        desc: '黄金の王冠と虹のオーラをまとう伝説のヒーロー！キミの英語力は本物だ！'
+      }
+    ];
+
+    function getStageForLevel(lv) {
+      for (let i = HERO_STAGES.length - 1; i >= 0; i--) {
+        if (lv >= HERO_STAGES[i].minLv) return HERO_STAGES[i];
+      }
+      return HERO_STAGES[0];
+    }
+
+    function renderHeroSVG(stageNum, isPinch, pxSize) {
+      const w = pxSize || 64;
+      const eyes = isPinch
+        ? '<path d="M22 30 L27 33 L22 36 M42 30 L37 33 L42 36" stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round"/>'
+        : '<circle cx="25" cy="33" r="2.8" fill="#0f172a"/><circle cx="39" cy="33" r="2.8" fill="#0f172a"/><circle cx="26" cy="32" r="1" fill="#fff"/><circle cx="40" cy="32" r="1" fill="#fff"/>';
+      const mouth = isPinch
+        ? '<path d="M27 42 Q32 38 37 42" stroke="#dc2626" stroke-width="2.2" fill="none" stroke-linecap="round"/>'
+        : '<path d="M27 39 Q32 44 37 39" stroke="#0f172a" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+      const sweat = isPinch
+        ? '<path d="M49 22 C52 26 52 30 49 30 C46 30 46 26 49 22 Z" fill="#38bdf8"/>'
+        : '';
+
+      if (stageNum === 1) {
+        return `<svg width="${w}" height="${w}" viewBox="0 0 64 64">
+          <circle cx="32" cy="34" r="18" fill="#fde68a" stroke="#f59e0b" stroke-width="2"/>
+          <path d="M14 30 C14 14 50 14 50 30 L44 26 L38 30 L32 25 L26 30 L20 26 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+          <rect x="20" y="48" width="24" height="12" rx="6" fill="#3b82f6"/>
+          <polygon points="52,18 56,38 48,38" fill="#fbbf24" stroke="#d97706" stroke-width="1.5"/>
+          ${eyes}${mouth}${sweat}
+        </svg>`;
+      }
+      if (stageNum === 2) {
+        return `<svg width="${w}" height="${w}" viewBox="0 0 64 64">
+          <path d="M12 46 L52 46 L56 60 L8 60 Z" fill="#1d4ed8"/>
+          <circle cx="32" cy="34" r="17" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+          <path d="M15 28 C15 13 49 13 49 28 Z" fill="#2563eb"/>
+          <polygon points="32,8 28,20 33,20 30,28 38,17 33,17" fill="#fde047"/>
+          <polygon points="54,12 58,40 50,40" fill="#38bdf8" stroke="#0284c7" stroke-width="1.5"/>
+          ${eyes}${mouth}${sweat}
+        </svg>`;
+      }
+      if (stageNum === 3) {
+        return `<svg width="${w}" height="${w}" viewBox="0 0 64 64">
+          <path d="M14 34 L2 22 L8 42 Z M50 34 L62 22 L56 42 Z" fill="#f97316"/>
+          <path d="M14 48 L50 48 L54 61 L10 61 Z" fill="#f59e0b"/>
+          <circle cx="32" cy="34" r="17" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+          <path d="M15 28 C15 12 49 12 49 28 Z" fill="#dc2626"/>
+          <polygon points="32,8 26,20 38,20" fill="#fbbf24"/>
+          ${eyes}${mouth}${sweat}
+        </svg>`;
+      }
+      if (stageNum === 4) {
+        return `<svg width="${w}" height="${w}" viewBox="0 0 64 64">
+          <circle cx="32" cy="32" r="29" fill="none" stroke="#818cf8" stroke-width="2" stroke-dasharray="5 3"/>
+          <path d="M12 47 L52 47 L56 61 L8 61 Z" fill="#4f46e5"/>
+          <circle cx="32" cy="34" r="17" fill="#fde68a" stroke="#6366f1" stroke-width="2"/>
+          <path d="M15 27 C15 12 49 12 49 27 Z" fill="#312e81"/>
+          <circle cx="32" cy="15" r="4" fill="#38bdf8"/>
+          <path d="M6 28 L16 28 L16 42 C16 47 11 50 11 50 C11 50 6 47 6 42 Z" fill="#38bdf8" stroke="#ffffff" stroke-width="1.5"/>
+          ${eyes}${mouth}${sweat}
+        </svg>`;
+      }
+      return `<svg width="${w}" height="${w}" viewBox="0 0 64 64">
+        <circle cx="32" cy="32" r="30" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="6 3"/>
+        <path d="M10 47 L54 47 L58 61 L6 61 Z" fill="#dc2626"/>
+        <circle cx="32" cy="35" r="17" fill="#fde68a" stroke="#f59e0b" stroke-width="2"/>
+        <polygon points="18,22 22,10 28,18 32,8 36,18 42,10 46,22" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/>
+        <polygon points="55,10 59,42 51,42" fill="#fef08a" stroke="#f59e0b" stroke-width="1.5"/>
+        ${eyes}${mouth}${sweat}
+      </svg>`;
+    }
+
+    const MONSTERS = [
+      { name: 'スペルゴースト', body: '#7c3aed', eye: '#fde047' },
+      { name: 'ブンポウスライム', body: '#0284c7', eye: '#ffffff' },
+      { name: 'ゴジュンゴブリン', body: '#ea580c', eye: '#fef08a' },
+      { name: 'タンゴドラゴン', body: '#be123c', eye: '#fde047' },
+      { name: 'テストデーモン', body: '#334155', eye: '#f87171' }
+    ];
+
+    function renderMonsterSVG(idx, pxSize) {
+      const w = pxSize || 64;
+      const m = MONSTERS[idx % MONSTERS.length];
+      return `<svg width="${w}" height="${w}" viewBox="0 0 64 64">
+        <polygon points="16,22 10,8 24,16" fill="#fbbf24"/>
+        <polygon points="48,22 54,8 40,16" fill="#fbbf24"/>
+        <path d="M12 44 C12 20 52 20 52 44 L56 58 L46 52 L39 58 L32 52 L25 58 L18 52 L8 58 Z" fill="${m.body}"/>
+        <circle cx="24" cy="34" r="4.5" fill="${m.eye}"/>
+        <circle cx="40" cy="34" r="4.5" fill="${m.eye}"/>
+        <circle cx="24" cy="34" r="2" fill="#0f172a"/>
+        <circle cx="40" cy="34" r="2" fill="#0f172a"/>
+        <path d="M22 45 L27 42 L32 45 L37 42 L42 45" stroke="#ffffff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      </svg>`;
+    }
+
+    /* =========================================================================
+       2. EIKEN GRADE 4 QUESTION DATABASE (60 Authentic Questions)
+       ========================================================================= */
+    const QUESTIONS = [
+      // --- 4-CHOICE GRAMMAR & VOCABULARY (26 questions) ---
+      {
+        id: 'c01', type: 'choice', category: '未来形 (be going to)',
+        prompt: 'Ken ( ___ ) visit his grandparents in Hokkaido next Sunday.',
+        ja: 'ケンは次の日曜日に北海道の祖父母を訪ねる予定です。',
+        choices: ['is going to', 'went to', 'was', 'has'],
+        answer: 'is going to',
+        fullAudio: 'Ken is going to visit his grandparents in Hokkaido next Sunday.',
+        point: 'next Sunday（次の日曜日）は未来の予定！主語が Ken（1人）なので「is going to ＋ 動詞の原形」を使おう。'
+      },
+      {
+        id: 'c02', type: 'choice', category: '未来形 (will)',
+        prompt: 'I think it ( ___ ) sunny tomorrow.',
+        ja: '明日は晴れるだろうと私は思います。',
+        choices: ['will be', 'is', 'was', 'being'],
+        answer: 'will be',
+        fullAudio: 'I think it will be sunny tomorrow.',
+        point: 'tomorrow（明日）の予想には「will ＋ 動詞の原形」！sunny は形容詞なので後ろに be が必要だよ。'
+      },
+      {
+        id: 'c03', type: 'choice', category: '比較級 (-er than)',
+        prompt: 'This river is ( ___ ) than that one.',
+        ja: 'この川はあの川よりも長いです。',
+        choices: ['longer', 'long', 'longest', 'the longest'],
+        answer: 'longer',
+        fullAudio: 'This river is longer than that one.',
+        point: '後ろに than（～よりも）があるときは比較級！「形容詞＋er ＋ than」の形を選ぼう。'
+      },
+      {
+        id: 'c04', type: 'choice', category: '最上級 (the -est)',
+        prompt: 'Winter is the ( ___ ) season of the four in Japan.',
+        ja: '日本では4つの季節の中で冬がいちばん寒いです。',
+        choices: ['coldest', 'colder', 'cold', 'more cold'],
+        answer: 'coldest',
+        fullAudio: 'Winter is the coldest season of the four in Japan.',
+        point: '前に the があり、後ろに of the four（4つの中で）があるので最上級！「the ＋ 形容詞est」にしよう。'
+      },
+      {
+        id: 'c05', type: 'choice', category: '比較級 (more ~ than)',
+        prompt: 'Soccer is ( ___ ) popular than tennis in my class.',
+        ja: '私のクラスではテニスよりもサッカーのほうが人気があります。',
+        choices: ['more', 'most', 'many', 'much'],
+        answer: 'more',
+        fullAudio: 'Soccer is more popular than tennis in my class.',
+        point: 'popular や exciting のような長い単語の比較級は、前に more をつけて「more popular than ～」にするよ！'
+      },
+      {
+        id: 'c06', type: 'choice', category: '最上級 (the most ~)',
+        prompt: 'This book is the ( ___ ) interesting of all.',
+        ja: 'この本はすべての中でいちばんおもしろいです。',
+        choices: ['most', 'more', 'very', 'much'],
+        answer: 'most',
+        fullAudio: 'This book is the most interesting of all.',
+        point: 'interesting のような長い単語の最上級は「the most interesting」にするよ！'
+      },
+      {
+        id: 'c07', type: 'choice', category: '助動詞 (must)',
+        prompt: 'You ( ___ ) study hard for the English test tomorrow.',
+        ja: 'あなたは明日の英語のテストのために一生懸命勉強しなければなりません。',
+        choices: ['must', 'can', 'may', 'did'],
+        answer: 'must',
+        fullAudio: 'You must study hard for the English test tomorrow.',
+        point: 'must ＋ 動詞の原形 ＝「～しなければならない」。同じ意味の「have to」も英検4級の超頻出表現！'
+      },
+      {
+        id: 'c08', type: 'choice', category: '助動詞 (has to)',
+        prompt: 'Tom ( ___ ) get up early tomorrow because he has a game.',
+        ja: 'トムは試合があるので、明日早起きしなければなりません。',
+        choices: ['has to', 'have to', 'having to', 'is'],
+        answer: 'has to',
+        fullAudio: 'Tom has to get up early tomorrow because he has a game.',
+        point: '「～しなければならない＝have to」は主語が Tom（三人称単数）のとき「has to」に変化するよ！'
+      },
+      {
+        id: 'c09', type: 'choice', category: '助動詞 (should)',
+        prompt: 'You look tired. You ( ___ ) go to bed early tonight.',
+        ja: '疲れているように見えますね。今夜は早く寝たほうがいいですよ。',
+        choices: ['should', 'are', 'were', 'has'],
+        answer: 'should',
+        fullAudio: 'You look tired. You should go to bed early tonight.',
+        point: 'should ＋ 動詞の原形 ＝「～したほうがよい（アドバイス）」。英検4級でよく出る助動詞だよ！'
+      },
+      {
+        id: 'c10', type: 'choice', category: '過去進行形',
+        prompt: 'I ( ___ ) dinner when you called me last night.',
+        ja: '昨夜あなたが電話をくれたとき、私は夕食を食べているところでした。',
+        choices: ['was eating', 'am eating', 'eat', 'eats'],
+        answer: 'was eating',
+        fullAudio: 'I was eating dinner when you called me last night.',
+        point: 'last night（昨夜）のある時点で「～していたところ」を表す過去進行形（was / were ＋ ～ing）！'
+      },
+      {
+        id: 'c11', type: 'choice', category: '過去進行形 (were)',
+        prompt: 'They ( ___ ) soccer in the park at four yesterday.',
+        ja: '彼らはきのう4時に公園でサッカーをしているところでした。',
+        choices: ['were playing', 'are playing', 'play', 'played'],
+        answer: 'were playing',
+        fullAudio: 'They were playing soccer in the park at four yesterday.',
+        point: '主語が They（複数）で「きのう4時に～していたところ」なので「were playing」が正解！'
+      },
+      {
+        id: 'c12', type: 'choice', category: '動名詞 (enjoy ~ing)',
+        prompt: 'My sister enjoys ( ___ ) pictures of animals.',
+        ja: '私の姉（妹）は動物の絵をかくことを楽しんでいます。',
+        choices: ['drawing', 'draw', 'to draw', 'drew'],
+        answer: 'drawing',
+        fullAudio: 'My sister enjoys drawing pictures of animals.',
+        point: 'enjoy（楽しむ）や finish（終える）の後ろは必ず「～ing（動名詞）」！to draw にはできないよ。'
+      },
+      {
+        id: 'c13', type: 'choice', category: '動名詞 (finish ~ing)',
+        prompt: 'Ken finished ( ___ ) his homework before dinner.',
+        ja: 'ケンは夕食の前に宿題をし終えました。',
+        choices: ['doing', 'do', 'to do', 'did'],
+        answer: 'doing',
+        fullAudio: 'Ken finished doing his homework before dinner.',
+        point: 'finish の後ろも必ず「～ing」！「finish doing（～し終える）」をセットで覚えよう。'
+      },
+      {
+        id: 'c14', type: 'choice', category: '不定詞 (want to)',
+        prompt: 'I want ( ___ ) a soccer player in the future.',
+        ja: '私は将来サッカー選手になりたいです。',
+        choices: ['to be', 'be', 'being', 'am'],
+        answer: 'to be',
+        fullAudio: 'I want to be a soccer player in the future.',
+        point: '「want to ＋ 動詞の原形」で「～したい」。職業などの「～になる」は be を使うので「want to be」！'
+      },
+      {
+        id: 'c15', type: 'choice', category: '不定詞（目的：～するために）',
+        prompt: 'Emi went to the park ( ___ ) tennis with her friends.',
+        ja: 'エミは友だちとテニスをするために公園へ行きました。',
+        choices: ['to play', 'playing', 'played', 'plays'],
+        answer: 'to play',
+        fullAudio: 'Emi went to the park to play tennis with her friends.',
+        point: '「～するために」と目的を表すときは「to ＋ 動詞の原形（不定詞の副詞的用法）」を使おう！'
+      },
+      {
+        id: 'c16', type: 'choice', category: '接続詞 (if)',
+        prompt: 'We will go to the zoo ( ___ ) it is sunny tomorrow.',
+        ja: 'もし明日晴れたら、私たちは動物園へ行くつもりです。',
+        choices: ['if', 'because', 'but', 'or'],
+        answer: 'if',
+        fullAudio: 'We will go to the zoo if it is sunny tomorrow.',
+        point: 'if（もし～ならば）。なお、if の中は未来のことでも現在形（is）を使うのが英語のルールだよ！'
+      },
+      {
+        id: 'c17', type: 'choice', category: '接続詞 (because)',
+        prompt: 'I stayed home yesterday ( ___ ) I had a bad cold.',
+        ja: 'ひどい風邪をひいていたので、私はきのう家にいました。',
+        choices: ['because', 'so', 'if', 'before'],
+        answer: 'because',
+        fullAudio: 'I stayed home yesterday because I had a bad cold.',
+        point: '後ろに理由（風邪をひいていた）が続いているので「because（なぜなら～だから）」がぴったり！'
+      },
+      {
+        id: 'c18', type: 'choice', category: '重要単語',
+        prompt: 'I went to the ( ___ ) to borrow some books yesterday.',
+        ja: '私はきのう、本を借りるために図書館へ行きました。',
+        choices: ['library', 'hospital', 'station', 'airport'],
+        answer: 'library',
+        fullAudio: 'I went to the library to borrow some books yesterday.',
+        point: 'borrow some books（本を借りる）がヒント！library＝図書館、hospital＝病院、airport＝空港。'
+      },
+      {
+        id: 'c19', type: 'choice', category: '重要単語',
+        prompt: 'This watch is too ( ___ ). I cannot buy it.',
+        ja: 'この腕時計は高すぎます。私には買えません。',
+        choices: ['expensive', 'delicious', 'popular', 'careful'],
+        answer: 'expensive',
+        fullAudio: 'This watch is too expensive. I cannot buy it.',
+        point: '買えない（cannot buy it）と言っているので、値段が「高い＝expensive」！反対は cheap（安い）。'
+      },
+      {
+        id: 'c20', type: 'choice', category: '重要単語',
+        prompt: 'My mother ( ___ ) gets up at six every morning.',
+        ja: '私の母は毎朝たいてい6時に起きます。',
+        choices: ['usually', 'yesterday', 'tomorrow', 'ago'],
+        answer: 'usually',
+        fullAudio: 'My mother usually gets up at six every morning.',
+        point: 'usually（たいてい・ふだん）は現在の習慣を表す文でよく出る単語だよ！'
+      },
+      {
+        id: 'c21', type: 'choice', category: '重要前置詞',
+        prompt: 'The post office is ( ___ ) the bank and the supermarket.',
+        ja: '郵便局は銀行とスーパーマーケットの間にあります。',
+        choices: ['between', 'under', 'across', 'behind'],
+        answer: 'between',
+        fullAudio: 'The post office is between the bank and the supermarket.',
+        point: '「between A and B」で「AとBの間に」！後ろに and があるのが大きな目印だよ。'
+      },
+      {
+        id: 'c22', type: 'choice', category: '重要熟語',
+        prompt: 'Please ( ___ ) your shoes before you enter the room.',
+        ja: '部屋に入る前に、くつをぬいでください。',
+        choices: ['take off', 'put on', 'get up', 'look for'],
+        answer: 'take off',
+        fullAudio: 'Please take off your shoes before you enter the room.',
+        point: 'take off（くつや服をぬぐ、飛行機が離陸する）。反対の「着る・はく」は put on だよ！'
+      },
+      {
+        id: 'c23', type: 'choice', category: '重要熟語',
+        prompt: 'I am ( ___ ) my key. Where did I put it?',
+        ja: '私はカギをさがしています。どこに置いたかな？',
+        choices: ['looking for', 'listening to', 'talking with', 'waiting at'],
+        answer: 'looking for',
+        fullAudio: 'I am looking for my key. Where did I put it?',
+        point: 'look for ～ ＝「～をさがす」。look at ～（～を見る）と区別して覚えよう！'
+      },
+      {
+        id: 'c24', type: 'choice', category: '重要熟語',
+        prompt: 'Kenta is good ( ___ ) playing the guitar.',
+        ja: 'ケンタはギターを弾くことが得意です。',
+        choices: ['at', 'in', 'on', 'to'],
+        answer: 'at',
+        fullAudio: 'Kenta is good at playing the guitar.',
+        point: '「be good at ～」で「～が得意・上手だ」！後ろに動詞が来るときは playing のように ～ing にするよ。'
+      },
+      {
+        id: 'c25', type: 'choice', category: '疑問詞 (Whose)',
+        prompt: '( ___ ) notebook is this? — It is Yumi’s.',
+        ja: 'これはだれのノートですか？ — ユミのものです。',
+        choices: ['Whose', 'Who', 'Which', 'Where'],
+        answer: 'Whose',
+        fullAudio: "Whose notebook is this? It is Yumi's.",
+        point: '「だれのもの（Whose ＋ 名詞）」をたずねる疑問詞！後ろに notebook（名詞）がくっつくのが目印だよ。'
+      },
+      {
+        id: 'c26', type: 'choice', category: '疑問詞 (How long)',
+        prompt: '( ___ ) did you stay in Kyoto? — For three days.',
+        ja: 'あなたはどのくらい京都に滞在しましたか？ — 3日間です。',
+        choices: ['How long', 'How many', 'How old', 'How much'],
+        answer: 'How long',
+        fullAudio: 'How long did you stay in Kyoto? For three days.',
+        point: '「どのくらいの期間・時間」をたずねるときは「How long」を使うよ！'
+      },
+
+      // --- CONVERSATION COMPLETION (12 questions) ---
+      {
+        id: 'd01', type: 'dialogue', category: '会話表現（道案内）',
+        speakerA: 'A: Excuse me. How can I get to the station?',
+        speakerB: 'B: ( ___ ). It is on your right.',
+        ja: 'A: すみません。駅へはどう行けばいいですか？ / B: この道をまっすぐ進んでください。右手にありますよ。',
+        choices: ['Go straight along this street', 'You are welcome', 'Nice to meet you', 'I went there yesterday'],
+        answer: 'Go straight along this street',
+        fullAudio: 'Excuse me. How can I get to the station? Go straight along this street. It is on your right.',
+        point: '道案内の定番フレーズ！「Go straight along ～（～に沿ってまっすぐ行く）」「Turn left / right（左・右に曲がる）」を覚えよう。'
+      },
+      {
+        id: 'd02', type: 'dialogue', category: '会話表現（買い物）',
+        speakerA: 'A: Can I help you?',
+        speakerB: 'B: ( ___ ). I am looking for a blue cap.',
+        ja: 'A: いらっしゃいませ（何かお探しですか）。 / B: はい、お願いします。青いぼうしを探しています。',
+        choices: ['Yes, please', 'Here you are', 'See you later', 'That is too bad'],
+        answer: 'Yes, please',
+        fullAudio: 'Can I help you? Yes, please. I am looking for a blue cap.',
+        point: 'お店での会話！店員さんの「Can I help you?」に探している物があるときは「Yes, please.」、見ているだけのときは「No, thank you.」と答えるよ。'
+      },
+      {
+        id: 'd03', type: 'dialogue', category: '会話表現（申し出とお礼）',
+        speakerA: 'A: Shall I carry your bag? It looks heavy.',
+        speakerB: 'B: ( ___ ).',
+        ja: 'A: カバンを運びましょうか？重そうですね。 / B: わあ、ありがとうございます！とても親切ですね。',
+        choices: ['Oh, thank you! That is very kind of you', 'I do not have any bags', 'Yes, I can swim well', 'It is half past seven'],
+        answer: 'Oh, thank you! That is very kind of you',
+        fullAudio: 'Shall I carry your bag? It looks heavy. Oh, thank you! That is very kind of you.',
+        point: '「Shall I ～?（私が～しましょうか？）」は親切な申し出。お礼の「That is very kind of you.（ご親切にありがとう）」も超頻出！'
+      },
+      {
+        id: 'd04', type: 'dialogue', category: '会話表現（所要時間）',
+        speakerA: 'A: How long does it take from here to the museum?',
+        speakerB: 'B: ( ___ ).',
+        ja: 'A: ここから博物館までどのくらい時間がかかりますか？ / B: 歩いて約15分かかります。',
+        choices: ['It takes about fifteen minutes on foot', 'It is three hundred yen', 'I went there by bus', 'Because it is very big'],
+        answer: 'It takes about fifteen minutes on foot',
+        fullAudio: 'How long does it take from here to the museum? It takes about fifteen minutes on foot.',
+        point: '「How long does it take ～?」には「It takes ＋ 時間」で答えるよ！「on foot＝歩いて」も重要！'
+      },
+      {
+        id: 'd05', type: 'dialogue', category: '会話表現（電話）',
+        speakerA: 'A: May I speak to Ken, please?',
+        speakerB: 'B: ( ___ ). I will get him.',
+        ja: 'A: ケンとお話しできますか？ / B: 少々お待ちください。今かわりますね。',
+        choices: ['Hold on, please', 'Good luck', 'Have a nice trip', 'I am fine, thank you'],
+        answer: 'Hold on, please',
+        fullAudio: 'May I speak to Ken, please? Hold on, please. I will get him.',
+        point: '電話での定番！「May I speak to ～?（～さんをお願いします）」には「Hold on, please.（切らずにお待ちください）」と答えるよ。'
+      },
+      {
+        id: 'd06', type: 'dialogue', category: '会話表現（天気）',
+        speakerA: 'A: What is the weather like in Okinawa today?',
+        speakerB: 'B: ( ___ ). We can swim in the sea!',
+        ja: 'A: 今日の沖縄の天気はどうですか？ / B: 晴れていてとても暖かいです。海で泳げますよ！',
+        choices: ['It is sunny and very warm', 'It is Monday today', 'I like summer best', 'It is ten o’clock'],
+        answer: 'It is sunny and very warm',
+        fullAudio: 'What is the weather like in Okinawa today? It is sunny and very warm. We can swim in the sea!',
+        point: '「What is the weather like ～?」は「天気はどうですか？」という意味！sunny（晴れの）、rainy（雨の）を覚えよう。'
+      },
+      {
+        id: 'd07', type: 'dialogue', category: '会話表現（食事・すすめ）',
+        speakerA: 'A: Would you like some more orange juice?',
+        speakerB: 'B: ( ___ ). I am full now.',
+        ja: 'A: オレンジジュースのおかわりはいかがですか？ / B: いいえ、けっこうです。もうお腹いっぱいです。',
+        choices: ['No, thank you', 'Yes, I am', 'You are welcome', 'Here you are'],
+        answer: 'No, thank you',
+        fullAudio: 'Would you like some more orange juice? No, thank you. I am full now.',
+        point: '「Would you like ～?」に対して断るときは「No, thank you.」、ほしいときは「Yes, please.」と答えるよ！'
+      },
+      {
+        id: 'd08', type: 'dialogue', category: '会話表現（お誘い）',
+        speakerA: 'A: Why don’t we play tennis after school?',
+        speakerB: 'B: ( ___ )! Let’s meet at the court.',
+        ja: 'A: 放課後一緒にテニスをしませんか？ / B: それはいいですね！コートで会いましょう。',
+        choices: ['That sounds great', 'You are welcome', 'I am sorry to hear that', 'See you yesterday'],
+        answer: 'That sounds great',
+        fullAudio: "Why don't we play tennis after school? That sounds great! Let's meet at the court.",
+        point: '「Why don’t we ～?（～しませんか？）」に賛成するときは「That sounds great / good!（それはいいね！）」が定番！'
+      },
+      {
+        id: 'd09', type: 'dialogue', category: '会話表現（体調・気遣い）',
+        speakerA: 'A: What is wrong with you, Kenta? You look pale.',
+        speakerB: 'B: ( ___ ). I will go to the nurse’s office.',
+        ja: 'A: ケンタ、どうしたの？顔色が悪いよ。 / B: 頭痛がするんだ。保健室へ行くよ。',
+        choices: ['I have a headache', 'I am very happy', 'It is sunny today', 'I like science best'],
+        answer: 'I have a headache',
+        fullAudio: "What is wrong with you, Kenta? You look pale. I have a headache. I will go to the nurse's office.",
+        point: '「What is wrong with you?（どうしたのですか？）」に対して「I have a headache（頭痛がします）」「I have a cold（風邪をひいています）」と答えるよ！'
+      },
+      {
+        id: 'd10', type: 'dialogue', category: '会話表現（許可）',
+        speakerA: 'A: May I use your dictionary, Yumi?',
+        speakerB: 'B: ( ___ ). Here you are.',
+        ja: 'A: ユミ、あなたの辞書を使ってもいい？ / B: もちろんいいよ。はい、どうぞ。',
+        choices: ['Sure, go ahead', 'No, I didn’t', 'Nice to meet you', 'Good night'],
+        answer: 'Sure, go ahead',
+        fullAudio: 'May I use your dictionary, Yumi? Sure, go ahead. Here you are.',
+        point: '「May I ～?（～してもいいですか？）」にOKするときは「Sure. / Of course. / Go ahead.（もちろんどうぞ）」！'
+      },
+      {
+        id: 'd11', type: 'dialogue', category: '会話表現（お礼への返事）',
+        speakerA: 'A: Thank you for helping me with my homework.',
+        speakerB: 'B: ( ___ ).',
+        ja: 'A: 宿題を手伝ってくれてありがとう。 / B: どういたしまして。',
+        choices: ['You are welcome', 'That’s too bad', 'I’m hungry', 'Good luck'],
+        answer: 'You are welcome',
+        fullAudio: 'Thank you for helping me with my homework. You are welcome.',
+        point: '「Thank you for ～（～してくれてありがとう）」には「You are welcome.（どういたしまして）」で返そう！'
+      },
+      {
+        id: 'd12', type: 'dialogue', category: '会話表現（頻度）',
+        speakerA: 'A: How often do you go to the library?',
+        speakerB: 'B: ( ___ ). Usually on Saturdays.',
+        ja: 'A: どのくらいの頻度で図書館へ行きますか？ / B: 週に1回です。たいてい土曜日に行きます。',
+        choices: ['Once a week', 'For two hours', 'By bicycle', 'At the station'],
+        answer: 'Once a week',
+        fullAudio: 'How often do you go to the library? Once a week. Usually on Saturdays.',
+        point: '「How often（どのくらいの回数・頻度で）」には「Once a week（週に1回）」「Twice a month（月に2回）」と回数で答えるよ！'
+      },
+
+      // --- WORD ORDERING / SENTENCE SCRAMBLE (10 questions) ---
+      {
+        id: 'o01', type: 'order', category: '語順並び替え（助動詞）',
+        ja: 'あなたはピアノを弾くことができますか？',
+        words: ['Can', 'you', 'play', 'the', 'piano?'],
+        answer: 'Can you play the piano?',
+        fullAudio: 'Can you play the piano?',
+        point: '楽器を演奏するときは「play the ＋ 楽器名（the を忘れない！）」にするのがルール。Can を先頭にして疑問文を作ろう。'
+      },
+      {
+        id: 'o02', type: 'order', category: '語順並び替え（比較級）',
+        ja: 'ケンはトムよりも速く走ります。',
+        words: ['Ken', 'runs', 'faster', 'than', 'Tom.'],
+        answer: 'Ken runs faster than Tom.',
+        fullAudio: 'Ken runs faster than Tom.',
+        point: '主語(Ken) ＋ 動詞(runs) ＋ 比較級(faster) ＋ than ＋ 相手(Tom) の順番に並べよう！'
+      },
+      {
+        id: 'o03', type: 'order', category: '語順並び替え（未来形）',
+        ja: '私たちは明日、動物園へ行く予定です。',
+        words: ['We', 'are', 'going', 'to', 'visit', 'the zoo', 'tomorrow.'],
+        answer: 'We are going to visit the zoo tomorrow.',
+        fullAudio: 'We are going to visit the zoo tomorrow.',
+        point: '未来の予定を表す「be going to ＋ 動詞の原形」！主語が We なので be動詞は are になるよ。'
+      },
+      {
+        id: 'o04', type: 'order', category: '語順並び替え（動名詞主語）',
+        ja: '英語を勉強することはとてもおもしろいです。',
+        words: ['Studying', 'English', 'is', 'very', 'interesting.'],
+        answer: 'Studying English is very interesting.',
+        fullAudio: 'Studying English is very interesting.',
+        point: '「～すること」を主語にするときは動名詞（Studying English）！単数扱いなので動詞は is を使うよ。'
+      },
+      {
+        id: 'o05', type: 'order', category: '語順並び替え（過去の疑問文）',
+        ja: 'あなたはきのう何時に寝ましたか？',
+        words: ['What time', 'did', 'you', 'go', 'to bed', 'yesterday?'],
+        answer: 'What time did you go to bed yesterday?',
+        fullAudio: 'What time did you go to bed yesterday?',
+        point: '過去の疑問文なので did を使い、後ろの動詞は原形の go に戻すのがポイント！「go to bed＝寝る」も覚えよう。'
+      },
+      {
+        id: 'o06', type: 'order', category: '語順並び替え（最上級）',
+        ja: '富士山は日本でいちばん高い山です。',
+        words: ['Mt. Fuji', 'is', 'the', 'highest', 'mountain', 'in Japan.'],
+        answer: 'Mt. Fuji is the highest mountain in Japan.',
+        fullAudio: 'Mount Fuji is the highest mountain in Japan.',
+        point: '最上級の基本語順！「the ＋ 形容詞est ＋ 名詞（the highest mountain）」の並びをマスターしよう！'
+      },
+      {
+        id: 'o07', type: 'order', category: '語順並び替え（have to ＋ 不定詞）',
+        ja: '私は新しい自転車を買うためにお金を貯めなければなりません。',
+        words: ['I', 'have to', 'save', 'money', 'to buy', 'a new bike.'],
+        answer: 'I have to save money to buy a new bike.',
+        fullAudio: 'I have to save money to buy a new bike.',
+        point: '「have to ＋ 動詞の原形（～しなければならない）」と「to buy（買うために：不定詞）」を組み合わせた重要語順！'
+      },
+      {
+        id: 'o08', type: 'order', category: '語順並び替え（過去疑問詞）',
+        ja: 'あなたは夏休み中にどこへ行きましたか？',
+        words: ['Where', 'did', 'you', 'go', 'during', 'summer vacation?'],
+        answer: 'Where did you go during summer vacation?',
+        fullAudio: 'Where did you go during summer vacation?',
+        point: '過去の場所をたずねる疑問文は「Where ＋ did ＋ 主語 ＋ 動詞の原形」！原形の go に戻そう。'
+      },
+      {
+        id: 'o09', type: 'order', category: '語順並び替え（want to）',
+        ja: '私の弟は夏に北海道を訪れたがっています。',
+        words: ['My brother', 'wants', 'to', 'visit', 'Hokkaido', 'in summer.'],
+        answer: 'My brother wants to visit Hokkaido in summer.',
+        fullAudio: 'My brother wants to visit Hokkaido in summer.',
+        point: '主語が My brother（三人称単数）なので wants と s がつくよ！後ろは「to ＋ 動詞の原形（to visit）」。'
+      },
+      {
+        id: 'o10', type: 'order', category: '語順並び替え（依頼 Could you）',
+        ja: '私に塩を取っていただけませんか？',
+        words: ['Could', 'you', 'pass', 'me', 'the', 'salt?'],
+        answer: 'Could you pass me the salt?',
+        fullAudio: 'Could you pass me the salt?',
+        point: '「Could you pass me ～?（私に～を取ってくれませんか？）」は食卓や日常会話の超定番フレーズ！'
+      },
+
+      // --- SPELLING INPUT (12 questions) ---
+      {
+        id: 's01', type: 'spell', category: 'スペル特訓（場所）',
+        ja: '図書館',
+        sentence: 'I read books at the ( ___ ) after school.',
+        answer: 'library',
+        fullAudio: 'I read books at the library after school.',
+        point: '「li - bra - ry」と3つに分けて発音しながら書くと、r を2回入れるのを忘れなくなるよ！'
+      },
+      {
+        id: 's02', type: 'spell', category: 'スペル特訓（時）',
+        ja: '明日（あした）',
+        sentence: 'We will play baseball ( ___ ).',
+        answer: 'tomorrow',
+        fullAudio: 'We will play baseball tomorrow.',
+        point: '英検4級で超よく出るつづり！「to - mor - row」と区切ると、mが1つ・rが2つと覚えやすいよ。'
+      },
+      {
+        id: 's03', type: 'spell', category: 'スペル特訓（形容詞）',
+        ja: '有名な',
+        sentence: 'Kyoto is a very ( ___ ) city.',
+        answer: 'famous',
+        fullAudio: 'Kyoto is a very famous city.',
+        point: '「fa - mous」の6文字！delicious（おいしい）も同じ -ous で終わる仲間だよ。'
+      },
+      {
+        id: 's04', type: 'spell', category: 'スペル特訓（形容詞）',
+        ja: 'おいしい',
+        sentence: 'My grandmother makes ( ___ ) curry.',
+        answer: 'delicious',
+        fullAudio: 'My grandmother makes delicious curry.',
+        point: 'ちょっと長いけど小6で書けるとカッコいい単語！「de - li - cious」と声に出して覚えよう。'
+      },
+      {
+        id: 's05', type: 'spell', category: 'スペル特訓（前置詞）',
+        ja: '～の間に（2つのもの）',
+        sentence: 'Sit ( ___ ) Ken and Yumi.',
+        answer: 'between',
+        fullAudio: 'Sit between Ken and Yumi.',
+        point: '「be - tween」の7文字！e が3回出てくるのが特徴だよ。'
+      },
+      {
+        id: 's06', type: 'spell', category: 'スペル特訓（天気）',
+        ja: '天気',
+        sentence: 'I hope the ( ___ ) will be fine.',
+        answer: 'weather',
+        fullAudio: 'I hope the weather will be fine.',
+        point: '最初の「wea」の a を忘れやすいので注意！wear（着る）に ther をつけるイメージ。'
+      },
+      {
+        id: 's07', type: 'spell', category: 'スペル特訓（建物・場所）',
+        ja: '橋（はし）',
+        sentence: 'Let us cross that long ( ___ ).',
+        answer: 'bridge',
+        fullAudio: 'Let us cross that long bridge.',
+        point: '「bri - dge」の6文字！冷蔵庫（fridge）と同じ dge のつづりだよ。'
+      },
+      {
+        id: 's08', type: 'spell', category: 'スペル特訓（感情）',
+        ja: 'ワクワクした・興奮した',
+        sentence: 'I am very ( ___ ) about the school trip.',
+        answer: 'excited',
+        fullAudio: 'I am very excited about the school trip.',
+        point: '「ex - ci - ted」の7文字！人が主語のときは excited（ワクワクしている）を使うよ。'
+      },
+      {
+        id: 's09', type: 'spell', category: 'スペル特訓（不規則過去形）',
+        ja: '買った（buyの過去形）',
+        sentence: 'My father ( ___ ) a new car last week.',
+        answer: 'bought',
+        fullAudio: 'My father bought a new car last week.',
+        point: '不規則動詞の過去形は英検4級の必須ポイント！buy → bought（買った）。'
+      },
+      {
+        id: 's10', type: 'spell', category: 'スペル特訓（不規則過去形）',
+        ja: '教えた（teachの過去形）',
+        sentence: 'Ms. Green ( ___ ) us English last year.',
+        answer: 'taught',
+        fullAudio: 'Ms. Green taught us English last year.',
+        point: 'teach → taught！bought は ough、taught は augh なので違いに気をつけよう！'
+      },
+      {
+        id: 's11', type: 'spell', category: 'スペル特訓（教科）',
+        ja: '理科・科学',
+        sentence: 'My favorite subject is ( ___ ).',
+        answer: 'science',
+        fullAudio: 'My favorite subject is science.',
+        point: '「sci - ence」の7文字！最初の sci の c を抜かさないように気をつけよう。'
+      },
+      {
+        id: 's12', type: 'spell', category: 'スペル特訓（曜日）',
+        ja: '水曜日',
+        sentence: 'We have music class on ( ___ ).',
+        answer: 'Wednesday',
+        fullAudio: 'We have music class on Wednesday.',
+        point: '曜日の中で一番つづりが難しい！ローマ字読みで「ウェド・ネス・デイ（Wed-nes-day）」と覚えると一発で書けるよ！'
+      }
+    ];
+
+    /* =========================================================================
+       3. STATE MANAGEMENT & LOCAL STORAGE (With Safe Try/Catch Fallback)
+       ========================================================================= */
+    const STORAGE_KEY = 'eiken4_hero_quest_v5';
+    const MAX_HP = 5;
+    const XP_PER_LV = 40;
+
+    const DEFAULT_STATE = {
+      xp: 0,
+      hp: MAX_HP,
+      masteredIds: [],
+      weaknessIds: [],
+      totalAnswered: 0,
+      totalCorrect: 0,
+      slowSpeed: false,
+      seEnabled: true
+    };
+
+    let memoryStore = null;
+    let state = loadState();
+    let quiz = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return memoryStore ? { ...memoryStore } : { ...DEFAULT_STATE };
+        return { ...DEFAULT_STATE, ...JSON.parse(raw) };
+      } catch (e) {
+        return memoryStore ? { ...memoryStore } : { ...DEFAULT_STATE };
+      }
+    }
+
+    function saveState() {
+      memoryStore = { ...state };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      updateHeaderButtons();
+    }
+
+    function getLevel() {
+      return Math.floor(state.xp / XP_PER_LV) + 1;
+    }
+
+    /* =========================================================================
+       4. WEB AUDIO API: SOUND EFFECTS & CLASSIC RPG BRASS FANFARE
+       ========================================================================= */
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    // Unlock AudioContext on first user interaction
+    function unlockAudioOnGesture() {
+      const ctx = getAudioCtx();
+      if (ctx) {
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          gain.gain.value = 0;
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(0);
+          osc.stop(ctx.currentTime + 0.01);
+        } catch (e) {}
+      }
+      document.removeEventListener('click', unlockAudioOnGesture);
+      document.removeEventListener('touchstart', unlockAudioOnGesture);
+    }
+    document.addEventListener('click', unlockAudioOnGesture, { passive: true });
+    document.addEventListener('touchstart', unlockAudioOnGesture, { passive: true });
+
+    // Correct Sound: Bright "Pin-Pon" chime
+    function playCorrectSound() {
+      if (!state.seEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        const notes = [
+          { freq: 659.25, t: 0.0, d: 0.16 },  // E5
+          { freq: 1046.50, t: 0.14, d: 0.36 } // C6
+        ];
+        notes.forEach(n => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(n.freq, now + n.t);
+          gain.gain.setValueAtTime(0.001, now + n.t);
+          gain.gain.exponentialRampToValueAtTime(0.24, now + n.t + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + n.t);
+          osc.stop(now + n.t + n.d + 0.02);
+        });
+      } catch (e) {}
+    }
+
+    // Wrong Sound: Low "Bu-Bu" sawtooth double buzz
+    function playWrongSound() {
+      if (!state.seEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        [0.0, 0.2].forEach(offset => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(174.61, now + offset); // F3
+          gain.gain.setValueAtTime(0.001, now + offset);
+          gain.gain.exponentialRampToValueAtTime(0.16, now + offset + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.16);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + offset);
+          osc.stop(now + offset + 0.18);
+        });
+      } catch (e) {}
+    }
+
+    // Brass / Trumpet Voice Synthesis
+    function playBrassTone(ctx, freq, start, dur, vol) {
+      const oscSaw = ctx.createOscillator();
+      const oscTri = ctx.createOscillator();
+      const filter = ctx.createBiquadFilter();
+      const gain = ctx.createGain();
+
+      oscSaw.type = 'sawtooth';
+      oscTri.type = 'triangle';
+      oscSaw.frequency.setValueAtTime(freq, start);
+      oscTri.frequency.setValueAtTime(freq, start);
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(750, start);
+      filter.frequency.exponentialRampToValueAtTime(2600, start + 0.05);
+      filter.frequency.exponentialRampToValueAtTime(1800, start + dur);
+
+      gain.gain.setValueAtTime(0.001, start);
+      gain.gain.linearRampToValueAtTime(vol, start + 0.025);
+      gain.gain.setValueAtTime(vol * 0.85, start + Math.max(0.03, dur - 0.05));
+      gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+
+      oscSaw.connect(filter);
+      oscTri.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+
+      oscSaw.start(start);
+      oscTri.start(start);
+      oscSaw.stop(start + dur + 0.02);
+      oscTri.stop(start + dur + 0.02);
+    }
+
+    // Classic RPG Brass Fanfare (Level Up & Grand Evolution Fanfare)
+    function playLevelUpFanfare(isEvolution) {
+      if (!state.seEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime + 0.02;
+        const seq = [
+          // Energetic triplet pickup G4-G4-G4
+          { f: 392.00, t: 0.00, d: 0.10, v: 0.16 }, // G4
+          { f: 392.00, t: 0.11, d: 0.10, v: 0.16 }, // G4
+          { f: 392.00, t: 0.22, d: 0.10, v: 0.16 }, // G4
+          // C5 -> E5 -> G5 -> E5 -> G5 held with brass harmony
+          { f: 523.25, t: 0.34, d: 0.22, v: 0.19 }, // C5
+          { f: 659.25, t: 0.58, d: 0.14, v: 0.18 }, // E5
+          { f: 783.99, t: 0.74, d: 0.14, v: 0.19 }, // G5
+          { f: 659.25, t: 0.90, d: 0.14, v: 0.18 }, // E5
+          // Finale chord G5 + E5 + C5
+          { f: 783.99, t: 1.06, d: isEvolution ? 0.55 : 0.62, v: 0.20 }, // G5
+          { f: 659.25, t: 1.06, d: isEvolution ? 0.55 : 0.62, v: 0.13 }, // E5
+          { f: 523.25, t: 1.06, d: isEvolution ? 0.55 : 0.62, v: 0.13 }  // C5
+        ];
+
+        seq.forEach(n => playBrassTone(ctx, n.f, now + n.t, n.d, n.v));
+
+        if (isEvolution) {
+          // Extended triumphant fanfare for evolution rank up
+          const coda = [
+            { f: 783.99, t: 1.66, d: 0.11, v: 0.18 }, // G5
+            { f: 880.00, t: 1.79, d: 0.11, v: 0.18 }, // A5
+            { f: 987.77, t: 1.92, d: 0.11, v: 0.18 }, // B5
+            { f: 1046.50, t: 2.05, d: 0.75, v: 0.22 }, // C6
+            { f: 783.99, t: 2.05, d: 0.75, v: 0.14 },  // G5
+            { f: 523.25, t: 2.05, d: 0.75, v: 0.14 }   // C5
+          ];
+          coda.forEach(n => playBrassTone(ctx, n.f, now + n.t, n.d, n.v));
+        }
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       5. ENGLISH TEXT-TO-SPEECH (SPOILER-FREE PRE-ANSWER / FULL POST-ANSWER)
+       ========================================================================= */
+    function speakEnglish(text) {
+      if (!text) return;
+      if (!('speechSynthesis' in window)) {
+        showToast('このブラウザは音声読み上げに対応していません');
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        if (window.speechSynthesis.paused) {
+          window.speechSynthesis.resume();
+        }
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        const voices = window.speechSynthesis.getVoices();
+        const enVoice =
+          voices.find(v => v.lang === 'en-US' && (v.name.includes('Samantha') || v.name.includes('Google') || v.name.includes('Alex'))) ||
+          voices.find(v => v.lang === 'en-US') ||
+          voices.find(v => v.lang && v.lang.startsWith('en'));
+        if (enVoice) utter.voice = enVoice;
+        utter.rate = state.slowSpeed ? 0.75 : 1.0;
+        utter.pitch = 1.0;
+        utter.volume = 1.0;
+
+        setTimeout(() => {
+          try {
+            window.speechSynthesis.speak(utter);
+          } catch (e) {}
+        }, 25);
+      } catch (e) {}
+    }
+
+    if ('speechSynthesis' in window && typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    function getPromptOnlyAudio(q) {
+      if (q.type === 'choice') {
+        return q.prompt.replace(/\(\s*___\s*\)/g, '... ').replace(/\s+/g, ' ').trim();
+      }
+      if (q.type === 'dialogue') {
+        return q.speakerA.replace(/^A:\s*/i, '').trim();
+      }
+      if (q.type === 'spell') {
+        return q.sentence.replace(/\(\s*___\s*\)/g, '... ').replace(/\s+/g, ' ').trim();
+      }
+      return null; // Disabled for word ordering so word order is not spoiled
+    }
+
+    function getCompleteAnswerAudio(q) {
+      if (q.type === 'spell') {
+        return `${q.answer}. ${q.fullAudio}`;
+      }
+      return q.fullAudio;
+    }
+
+    /* =========================================================================
+       6. HEADER TOGGLES, MODALS & TOAST
+       ========================================================================= */
+    function updateHeaderButtons() {
+      const btnSpeed = document.getElementById('btn-speed');
+      const btnSe = document.getElementById('btn-se');
+      if (btnSpeed) {
+        btnSpeed.textContent = state.slowSpeed ? '速度: ゆっくり (0.75x)' : '速度: ふつう (1.0x)';
+      }
+      if (btnSe) {
+        btnSe.textContent = state.seEnabled ? '効果音: ON' : '効果音: OFF';
+        btnSe.classList.toggle('off', !state.seEnabled);
+      }
+    }
+
+    function toggleSpeed() {
+      state.slowSpeed = !state.slowSpeed;
+      saveState();
+      showToast(state.slowSpeed ? '読み上げ速度を「ゆっくり (0.75x)」にしました' : '読み上げ速度を「ふつう (1.0x)」にしました');
+    }
+
+    function toggleSound() {
+      state.seEnabled = !state.seEnabled;
+      saveState();
+      if (state.seEnabled) {
+        playCorrectSound();
+        showToast('効果音をONにしました');
+      } else {
+        showToast('効果音をOFFにしました');
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function openModal(id) {
+      if (id === 'modal-dex') renderDexList();
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function closeModalOnBg(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    function renderHeartsHTML(hp) {
+      let out = '';
+      for (let i = 1; i <= MAX_HP; i++) {
+        out += i <= hp
+          ? '<span class="heart-full">♥</span>'
+          : '<span class="heart-empty">♡</span>';
+      }
+      return out;
+    }
+
+    /* =========================================================================
+       7. HOME SCREEN RENDERING
+       ========================================================================= */
+    function goHome() {
+      quiz = null;
+      const lv = getLevel();
+      const stage = getStageForLevel(lv);
+      const isPinch = state.hp <= 2;
+      const curXp = state.xp % XP_PER_LV;
+      const remainXp = XP_PER_LV - curXp;
+      const xpPct = Math.round((curXp / XP_PER_LV) * 100);
+      const acc = state.totalAnswered > 0 ? Math.round((state.totalCorrect / state.totalAnswered) * 100) : 0;
+
+      const root = document.getElementById('app-root');
+      root.innerHTML = `
+        <section class="hero-card">
+          <div class="hero-top-row">
+            <div class="hero-avatar-box ${isPinch ? 'pinch' : ''}">
+              ${renderHeroSVG(stage.stage, isPinch, 72)}
+            </div>
+            <div class="hero-meta">
+              <span class="stage-pill">Lv.${lv} ／ STAGE ${stage.stage}</span>
+              <h1 class="hero-name">${escHtml(stage.name)}</h1>
+              <div class="hero-skill">${escHtml(stage.skill)}</div>
+              <div class="hp-row">
+                <span>体力:</span>
+                <span class="hearts-display">${renderHeartsHTML(state.hp)}</span>
+                <span>(${state.hp}/${MAX_HP})</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="xp-section">
+            <div class="xp-labels">
+              <span>累計経験値: ${state.xp} XP</span>
+              <span>次のレベルまであと ${remainXp} XP</span>
+            </div>
+            <div class="xp-bar-bg">
+              <div class="xp-bar-fill" style="width: ${xpPct}%;"></div>
+            </div>
+          </div>
+
+          <div class="stats-strip">
+            <div class="stat-box">
+              <div class="stat-num">${state.masteredIds.length} / ${QUESTIONS.length}</div>
+              <div class="stat-lbl">クリア問題数</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">${acc}%</div>
+              <div class="stat-lbl">正答率</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">${state.weaknessIds.length}問</div>
+              <div class="stat-lbl">苦手ストック</div>
+            </div>
+          </div>
+
+          <button class="dex-open-btn" onclick="openModal('modal-dex')">
+            <span>📖 進化図鑑を見る（全5段階のすがた）</span>
+          </button>
+        </section>
+
+        <h2 class="section-heading">⚔️ クエストモードを選ぼう！</h2>
+
+        <div class="quest-list">
+          <button class="quest-btn featured" onclick="startQuest('mix')">
+            <div class="quest-btn-text">
+              <span class="quest-badge">★ 合格対策イチオシ・毎回ランダム</span>
+              <div class="quest-title">🔥 英検4級 合格総合ミックス（全形式ランダム10問）</div>
+              <div class="quest-desc">4択・会話・並び替え・スペルが毎回ちがう順番＆選択肢で出題！丸暗記ゼロで実力アップ！</div>
+            </div>
+            <span class="quest-arrow">➔</span>
+          </button>
+
+          <button class="quest-btn" onclick="startQuest('choice')">
+            <div class="quest-btn-text">
+              <span class="quest-badge">文法・単語・熟語</span>
+              <div class="quest-title">⚔️ 4択バトル（文法・単語ランダム10問）</div>
+              <div class="quest-desc">未来形・比較級・最上級・助動詞・過去進行形・不定詞・動名詞をランダム特訓！</div>
+            </div>
+            <span class="quest-arrow">➔</span>
+          </button>
+
+          <button class="quest-btn" onclick="startQuest('dialogue_order')">
+            <div class="quest-btn-text">
+              <span class="quest-badge">会話表現＆語順整序</span>
+              <div class="quest-title">💬 会話＆並び替えクエスト（ランダム10問）</div>
+              <div class="quest-desc">英検4級頻出の会話受け答えと、単語タップ並び替えをランダム出題！</div>
+            </div>
+            <span class="quest-arrow">➔</span>
+          </button>
+
+          <button class="quest-btn" onclick="startQuest('spell')">
+            <div class="quest-btn-text">
+              <span class="quest-badge">つづり完全定着</span>
+              <div class="quest-title">✍️ スペル入力特訓（ランダム10問）</div>
+              <div class="quest-desc">日本語の意味と例文ヒントから英単語のつづりを入力！1文字ヒント機能付き！</div>
+            </div>
+            <span class="quest-arrow">➔</span>
+          </button>
+
+          <button class="quest-btn weakness" onclick="startQuest('weakness')">
+            <div class="quest-btn-text">
+              <span class="quest-badge">弱点克服 ＋ HP回復</span>
+              <div class="quest-title">🩹 苦手リベンジ（間違えた問題を復習：${state.weaknessIds.length}問）</div>
+              <div class="quest-desc">これまでに間違えた問題だけを集中復習！正解すると苦手リストから卒業！</div>
+            </div>
+            <span class="quest-arrow">➔</span>
+          </button>
+        </div>
+      `;
+    }
+
+    function renderDexList() {
+      const lv = getLevel();
+      const box = document.getElementById('dex-list-container');
+      box.innerHTML = HERO_STAGES.map(st => {
+        const unlocked = lv >= st.minLv;
+        return `
+          <div class="dex-item ${unlocked ? 'unlocked' : 'locked'}">
+            <div style="width:64px; height:64px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+              ${unlocked ? renderHeroSVG(st.stage, false, 60) : '<span style="font-size:28px;">🔒</span>'}
+            </div>
+            <div style="flex:1; min-width:0;">
+              <div style="font-size:11px; font-weight:800; color:#2563eb;">STAGE ${st.stage}（Lv.${st.minLv}〜）${unlocked ? ' ✅解放済' : ''}</div>
+              <div style="font-size:15px; font-weight:900; color:#0f172a;">${unlocked ? escHtml(st.name) : '？？？'}</div>
+              <div style="font-size:12px; color:#475569; margin-top:2px;">${unlocked ? escHtml(st.desc) : `Lv.${st.minLv} に到達すると進化するぞ！`}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================================
+       8. QUEST START & RANDOM SHUFFLING ENGINE
+       ========================================================================= */
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuest(mode) {
+      if (state.hp <= 0) {
+        showDownPopup();
+        return;
+      }
+
+      let rawList = [];
+
+      if (mode === 'mix') {
+        // Balanced random 10 questions across all 4 formats
+        const cPart = shuffleArray(QUESTIONS.filter(q => q.type === 'choice')).slice(0, 4);
+        const dPart = shuffleArray(QUESTIONS.filter(q => q.type === 'dialogue')).slice(0, 2);
+        const oPart = shuffleArray(QUESTIONS.filter(q => q.type === 'order')).slice(0, 2);
+        const sPart = shuffleArray(QUESTIONS.filter(q => q.type === 'spell')).slice(0, 2);
+        rawList = shuffleArray([...cPart, ...dPart, ...oPart, ...sPart]);
+      } else if (mode === 'choice') {
+        rawList = shuffleArray(QUESTIONS.filter(q => q.type === 'choice')).slice(0, 10);
+      } else if (mode === 'dialogue_order') {
+        rawList = shuffleArray(QUESTIONS.filter(q => q.type === 'dialogue' || q.type === 'order')).slice(0, 10);
+      } else if (mode === 'spell') {
+        rawList = shuffleArray(QUESTIONS.filter(q => q.type === 'spell')).slice(0, 10);
+      } else if (mode === 'weakness') {
+        if (state.weaknessIds.length === 0) {
+          showToast('苦手リストは空っぽだよ！他のクエストに挑戦しよう！');
+          return;
+        }
+        rawList = shuffleArray(QUESTIONS.filter(q => state.weaknessIds.includes(q.id))).slice(0, 10);
+      }
+
+      // Shuffle answer options & word chips for each selected question
+      const prepared = rawList.map(q => ({
+        ...q,
+        shuffledChoices: q.choices ? shuffleArray(q.choices) : null,
+        shuffledWords: q.words ? shuffleArray(q.words) : null
+      }));
+
+      quiz = {
+        mode,
+        questions: prepared,
+        index: 0,
+        score: 0,
+        combo: 0,
+        earnedXp: 0,
+        answered: false,
+        isCorrect: false,
+        selectedChoice: null,
+        pickedWords: [],
+        spellInput: '',
+        animState: null
+      };
+
+      renderQuizScreen();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =========================================================================
+       9. QUIZ & STICKY BATTLE ARENA RENDERING
+       ========================================================================= */
+    function renderQuizScreen() {
+      const q = quiz.questions[quiz.index];
+      const total = quiz.questions.length;
+      const num = quiz.index + 1;
+      const lv = getLevel();
+      const stage = getStageForLevel(lv);
+      const isPinch = state.hp <= 2;
+      const monsterIdx = quiz.index + (q.type === 'spell' ? 1 : q.type === 'order' ? 2 : 0);
+      const monster = MONSTERS[monsterIdx % MONSTERS.length];
+      const enemyHpPct = (quiz.answered && quiz.isCorrect) ? 0 : 100;
+
+      // Battle animation classes
+      const heroSpriteCls = quiz.animState === 'hero-attack' ? 'fighter-sprite attack-right' : 'fighter-sprite';
+      const enemySpriteCls = quiz.animState === 'hero-attack'
+        ? 'fighter-sprite hit-flash defeated'
+        : (enemyHpPct === 0 ? 'fighter-sprite defeated' : 'fighter-sprite');
+      const arenaShakeCls = quiz.animState === 'enemy-attack' ? 'sticky-battle-arena shake' : 'sticky-battle-arena';
+
+      let fxBadge = '';
+      if (quiz.animState === 'hero-attack') {
+        const dmg = quiz.combo >= 2 ? `CRITICAL! -${120 + quiz.combo * 20}` : 'HIT! -100';
+        fxBadge = `<div class="float-fx dmg">⚡ ${dmg}</div>`;
+      } else if (quiz.animState === 'enemy-attack') {
+        fxBadge = `<div class="float-fx hurt">💥 HP -1</div>`;
+      }
+
+      // Large "◯" or "✕" Stamp Banner
+      let stampHTML = '';
+      if (quiz.answered) {
+        stampHTML = quiz.isCorrect
+          ? `<div class="stamp-banner">
+               <div class="stamp-pill correct">
+                 <span class="stamp-symbol">◯</span>
+                 <span class="stamp-word">せいかい！</span>
+               </div>
+             </div>`
+          : `<div class="stamp-banner">
+               <div class="stamp-pill wrong">
+                 <span class="stamp-symbol">✕</span>
+                 <span class="stamp-word">ざんねん！</span>
+               </div>
+             </div>`;
+      }
+
+      // Pre-Answer Spoiler-Free Audio Button
+      const promptAudioText = getPromptOnlyAudio(q);
+      const preAudioBtnHTML = promptAudioText
+        ? `<button class="prompt-audio-btn" onclick="speakEnglish('${escAttr(promptAudioText)}')">🔊 問題文を聞く</button>`
+        : `<button class="prompt-audio-btn" disabled title="並び替え問題は解答後に音声を聞けます">🔇 並び替え問題（解答後に音声）</button>`;
+
+      // Question Body by Type
+      let questionBodyHTML = '';
+
+      if (q.type === 'choice' || q.type === 'dialogue') {
+        const promptContent = q.type === 'choice'
+          ? `<div class="q-en-text">${escHtml(q.prompt)}</div>`
+          : `<div class="q-en-text q-dialogue-line">${escHtml(q.speakerA)}</div>
+             <div class="q-en-text q-dialogue-line" style="color:#1d4ed8;">${escHtml(q.speakerB)}</div>`;
+
+        questionBodyHTML = `
+          <div class="q-prompt-box">
+            ${promptContent}
+            <div class="q-ja-hint">${escHtml(q.ja)}</div>
+          </div>
+          <div class="choices-grid">
+            ${q.shuffledChoices.map((ch, idx) => {
+              let btnCls = 'choice-btn';
+              let rightMark = '';
+              if (quiz.answered) {
+                if (ch === q.answer) {
+                  btnCls += ' ans-correct';
+                  rightMark = '<span class="mark-badge maru">◯</span>';
+                } else if (ch === quiz.selectedChoice) {
+                  btnCls += ' ans-wrong';
+                  rightMark = '<span class="mark-badge batsu">✕</span>';
+                } else {
+                  btnCls += ' ans-dim';
+                }
+              }
+              return `
+                <button class="${btnCls}" ${quiz.answered ? 'disabled' : ''} onclick="handleChoiceAnswer('${escAttr(ch)}')">
+                  <span class="choice-left">
+                    <span class="choice-num">${idx + 1}</span>
+                    <span>${escHtml(ch)}</span>
+                  </span>
+                  ${rightMark}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (q.type === 'order') {
+        const boxCls = quiz.answered ? (quiz.isCorrect ? 'order-answer-box ok' : 'order-answer-box ng') : 'order-answer-box';
+        const sideBadge = quiz.answered
+          ? (quiz.isCorrect ? '<span class="mark-badge maru">◯</span>' : '<span class="mark-badge batsu">✕</span>')
+          : '';
+
+        questionBodyHTML = `
+          <div class="q-prompt-box">
+            <div style="font-size:12px; font-weight:800; color:#2563eb; margin-bottom:4px;">単語をタップして正しい英文に並び替えよう！</div>
+            <div class="q-en-text" style="font-size:16px;">${escHtml(q.ja)}</div>
+          </div>
+
+          <div class="order-wrap">
+            <div class="${boxCls}">
+              ${quiz.pickedWords.length === 0
+                ? '<span class="order-placeholder">下の単語ボタンをタップして並べてね</span>'
+                : quiz.pickedWords.map((item, pos) => `
+                    <button class="word-chip selected" ${quiz.answered ? 'disabled' : ''} onclick="unpickOrderWord(${pos})">${escHtml(item.word)}</button>
+                  `).join('')
+              }
+            </div>
+            ${sideBadge}
+          </div>
+
+          ${!quiz.answered ? `
+            <div class="word-pool">
+              ${q.shuffledWords.map((w, idx) => {
+                const isUsed = quiz.pickedWords.some(p => p.idx === idx);
+                return `<button class="word-chip ${isUsed ? 'used' : ''}" ${isUsed ? 'disabled' : ''} onclick="pickOrderWord(${idx}, '${escAttr(w)}')">${escHtml(w)}</button>`;
+              }).join('')}
+            </div>
+            <div class="order-actions">
+              <button class="btn-secondary" onclick="resetOrderWords()">↺ やり直す</button>
+              <button class="btn-primary" ${quiz.pickedWords.length < q.words.length ? 'disabled' : ''} onclick="submitOrderAnswer()">⚔️ これで攻撃！</button>
+            </div>
+          ` : ''}
+        `;
+      } else if (q.type === 'spell') {
+        const maskedSentence = q.sentence.replace(/\(\s*___\s*\)/g, `${q.answer[0]}${' _'.repeat(q.answer.length - 1)}`);
+        const inputCls = quiz.answered ? (quiz.isCorrect ? 'spell-input ok' : 'spell-input ng') : 'spell-input';
+        const sideBadge = quiz.answered
+          ? (quiz.isCorrect ? '<span class="mark-badge maru">◯</span>' : '<span class="mark-badge batsu">✕</span>')
+          : '';
+
+        questionBodyHTML = `
+          <div class="spell-hint-card">
+            <div style="font-size:11px; font-weight:800; color:#b45309;">日本語の意味に合う英単語を入力しよう！</div>
+            <div class="spell-meaning">意味：${escHtml(q.ja)}</div>
+            <div class="spell-sentence">${escHtml(maskedSentence)}</div>
+            <div class="spell-letter-count">ヒント：最初の文字「${q.answer[0]}」・全部で ${q.answer.length} 文字</div>
+          </div>
+
+          <form onsubmit="handleSpellSubmit(event)">
+            <div class="spell-input-row">
+              <input
+                id="spell-field"
+                class="${inputCls}"
+                type="text"
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="off"
+                spellcheck="false"
+                placeholder="スペルを入力..."
+                value="${escAttr(quiz.spellInput)}"
+                ${quiz.answered ? 'disabled' : ''}
+              />
+              ${sideBadge}
+            </div>
+            ${!quiz.answered ? `
+              <div class="spell-btns">
+                <button type="button" class="btn-secondary" onclick="revealSpellLetterHint()">💡 最初の1文字ヒント</button>
+                <button type="submit" class="btn-primary">⚔️ 攻撃する！</button>
+              </div>
+            ` : ''}
+          </form>
+        `;
+      }
+
+      // Post-Answer Explanation & Full Answer Audio
+      let explanationHTML = '';
+      if (quiz.answered) {
+        const fullAudio = getCompleteAnswerAudio(q);
+        explanationHTML = `
+          <div class="explanation-box ${quiz.isCorrect ? 'correct' : 'wrong'}">
+            ${!quiz.isCorrect ? `
+              <div class="correct-answer-reveal">
+                <span style="color:#dc2626; font-size:12px;">正しい答え：</span>${escHtml(q.answer)}
+              </div>
+            ` : ''}
+            <div class="point-title">📘 合格ポイント解説</div>
+            <div class="point-body">${escHtml(q.point)}</div>
+
+            <button class="full-audio-btn" onclick="speakEnglish('${escAttr(fullAudio)}')">
+              <span>🔊 正解の完全な英文（単語）を発音で聞く</span>
+            </button>
+
+            <button class="next-btn" onclick="goNextQuestion()">
+              ${num < total ? '次の問題へ ➔' : '結果を見る 🏆'}
+            </button>
+          </div>
+        `;
+      }
+
+      const root = document.getElementById('app-root');
+      root.innerHTML = `
+        <!-- STICKY BATTLE ARENA (Stays visible when scrolling down!) -->
+        <section class="${arenaShakeCls}">
+          <div class="fighter-col">
+            <div class="${heroSpriteCls}">
+              ${renderHeroSVG(stage.stage, isPinch, 62)}
+            </div>
+            <div class="fighter-name-tag">Lv.${lv} ${escHtml(stage.name)}</div>
+            <div class="arena-hearts">${renderHeartsHTML(state.hp)}</div>
+          </div>
+
+          <div class="arena-center">
+            ${fxBadge}
+            <span class="vs-badge">VS</span>
+            <span class="combo-badge">${quiz.combo >= 2 ? `🔥 ${quiz.combo}連鎖!` : `第${num}/${total}問`}</span>
+          </div>
+
+          <div class="fighter-col">
+            <div class="${enemySpriteCls}">
+              ${renderMonsterSVG(monsterIdx, 62)}
+            </div>
+            <div class="fighter-name-tag">${enemyHpPct === 0 ? '撃破！' : escHtml(monster.name)}</div>
+            <div class="enemy-hp-track">
+              <div class="enemy-hp-fill" style="width: ${enemyHpPct}%;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SCROLLABLE QUESTION CARD -->
+        <section class="question-card">
+          <div class="q-meta-bar">
+            <span class="q-cat-badge">${escHtml(q.category)}</span>
+            <span class="q-progress-text">第${num}問 / ${total}問</span>
+            <button class="home-back-btn" onclick="goHome()">ホームへ</button>
+          </div>
+
+          ${stampHTML}
+
+          <div class="prompt-audio-row">
+            ${preAudioBtnHTML}
+          </div>
+
+          ${questionBodyHTML}
+          ${explanationHTML}
+        </section>
+      `;
+
+      quiz.animState = null;
+
+      if (q.type === 'spell' && !quiz.answered) {
+        setTimeout(() => {
+          const inp = document.getElementById('spell-field');
+          if (inp) inp.focus();
+        }, 80);
+      }
+    }
+
+    /* =========================================================================
+       10. ANSWER EVALUATION, XP, LEVEL UP & HP LOGIC
+       ========================================================================= */
+    function processAnswer(isCorrect) {
+      const q = quiz.questions[quiz.index];
+      const oldLv = getLevel();
+
+      quiz.answered = true;
+      quiz.isCorrect = isCorrect;
+      state.totalAnswered += 1;
+
+      if (isCorrect) {
+        playCorrectSound();
+        quiz.score += 1;
+        quiz.combo += 1;
+        quiz.animState = 'hero-attack';
+        state.totalCorrect += 1;
+
+        const gain = quiz.combo >= 2 ? 15 : 10;
+        quiz.earnedXp += gain;
+        state.xp += gain;
+
+        if (!state.masteredIds.includes(q.id)) {
+          state.masteredIds.push(q.id);
+        }
+        if (state.weaknessIds.includes(q.id)) {
+          state.weaknessIds = state.weaknessIds.filter(id => id !== q.id);
+          if (quiz.mode === 'weakness' && state.hp < MAX_HP) {
+            state.hp += 1;
+            showToast('苦手克服ボーナス！HPが1回復した！♥');
+          }
+        }
+      } else {
+        playWrongSound();
+        quiz.combo = 0;
+        quiz.animState = 'enemy-attack';
+        state.hp = Math.max(0, state.hp - 1);
+
+        if (!state.weaknessIds.includes(q.id)) {
+          state.weaknessIds.push(q.id);
+        }
+      }
+
+      saveState();
+      renderQuizScreen();
+
+      const newLv = getLevel();
+      if (newLv > oldLv) {
+        setTimeout(() => showLevelUpPopup(oldLv, newLv), 500);
+      } else if (state.hp <= 0) {
+        setTimeout(() => showDownPopup(), 600);
+      }
+    }
+
+    function handleChoiceAnswer(choice) {
+      if (quiz.answered) return;
+      quiz.selectedChoice = choice;
+      const q = quiz.questions[quiz.index];
+      processAnswer(choice === q.answer);
+    }
+
+    function pickOrderWord(idx, word) {
+      if (quiz.answered) return;
+      quiz.pickedWords.push({ idx, word });
+      renderQuizScreen();
+    }
+
+    function unpickOrderWord(pos) {
+      if (quiz.answered) return;
+      quiz.pickedWords.splice(pos, 1);
+      renderQuizScreen();
+    }
+
+    function resetOrderWords() {
+      if (quiz.answered) return;
+      quiz.pickedWords = [];
+      renderQuizScreen();
+    }
+
+    function submitOrderAnswer() {
+      if (quiz.answered) return;
+      const q = quiz.questions[quiz.index];
+      const built = quiz.pickedWords.map(item => item.word).join(' ');
+      processAnswer(built.toLowerCase() === q.answer.toLowerCase());
+    }
+
+    function revealSpellLetterHint() {
+      const q = quiz.questions[quiz.index];
+      const inp = document.getElementById('spell-field');
+      if (!inp) return;
+      const cur = inp.value.trim();
+      if (cur.length === 0) {
+        inp.value = q.answer[0];
+      } else if (cur.length < q.answer.length) {
+        inp.value = q.answer.slice(0, cur.length + 1);
+      }
+      quiz.spellInput = inp.value;
+      inp.focus();
+    }
+
+    function handleSpellSubmit(e) {
+      e.preventDefault();
+      if (quiz.answered) return;
+      const inp = document.getElementById('spell-field');
+      const val = inp ? inp.value.trim() : '';
+      if (!val) {
+        showToast('英単語を入力してから攻撃しよう！');
+        return;
+      }
+      quiz.spellInput = val;
+      const q = quiz.questions[quiz.index];
+      processAnswer(val.toLowerCase() === q.answer.toLowerCase());
+    }
+
+    function goNextQuestion() {
+      if (state.hp <= 0) {
+        showDownPopup();
+        return;
+      }
+      if (quiz.index + 1 < quiz.questions.length) {
+        quiz.index += 1;
+        quiz.answered = false;
+        quiz.isCorrect = false;
+        quiz.selectedChoice = null;
+        quiz.pickedWords = [];
+        quiz.spellInput = '';
+        renderQuizScreen();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        renderResultScreen();
+      }
+    }
+
+    /* =========================================================================
+       11. QUEST SUMMARY / RESULT SCREEN
+       ========================================================================= */
+    function renderResultScreen() {
+      const total = quiz.questions.length;
+      const score = quiz.score;
+      const bonus = score === total ? 25 : 10;
+      const oldLv = getLevel();
+      state.xp += bonus;
+      saveState();
+      const newLv = getLevel();
+      const stage = getStageForLevel(newLv);
+      const pct = Math.round((score / total) * 100);
+
+      let headline = 'ナイスチャレンジ！';
+      if (pct === 100) headline = 'パーフェクト完全勝利！！';
+      else if (pct >= 80) headline = '大勝利！英検4級合格レベル！';
+
+      const root = document.getElementById('app-root');
+      root.innerHTML = `
+        <section class="result-card">
+          <div>${renderHeroSVG(stage.stage, state.hp <= 2, 92)}</div>
+          <h2 class="result-title">${headline}</h2>
+          <div class="result-score">${score} / ${total} 問正解（${pct}%）</div>
+          <div class="result-xp">✨ 獲得経験値: +${quiz.earnedXp + bonus} XP（クリアボーナス +${bonus}）</div>
+
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <button class="btn-primary" onclick="startQuest('${quiz.mode}')">⚔️ もう一度ランダムで挑戦する！</button>
+            <button class="btn-secondary" onclick="goHome()">🏠 ホーム画面へもどる</button>
+          </div>
+        </section>
+      `;
+
+      if (newLv > oldLv) {
+        setTimeout(() => showLevelUpPopup(oldLv, newLv), 450);
+      }
+    }
+
+    /* =========================================================================
+       12. LEVEL UP / EVOLUTION & DOWN POPUPS + SETTINGS ACTIONS
+       ========================================================================= */
+    function showLevelUpPopup(oldLv, newLv) {
+      const oldStage = getStageForLevel(oldLv);
+      const newStage = getStageForLevel(newLv);
+      const evolved = newStage.stage > oldStage.stage;
+
+      playLevelUpFanfare(evolved);
+      state.hp = MAX_HP;
+      saveState();
+
+      const box = document.getElementById('popup-content');
+      box.innerHTML = `
+        <div style="background:#fef3c7; color:#b45309; font-size:12px; font-weight:900; padding:4px 12px; border-radius:999px; display:inline-block; margin-bottom:8px;">
+          ✨ LEVEL UP! 体力(HP)も全回復！ ✨
+        </div>
+        <h2 style="font-size:21px; font-weight:900; color:#1e3a8a; margin-bottom:10px;">
+          ${evolved ? '👑 ヒーロー進化！！ 👑' : `Lv.${newLv} にレベルアップ！`}
+        </h2>
+        <div style="margin:6px auto;">${renderHeroSVG(newStage.stage, false, 100)}</div>
+        <div style="font-size:18px; font-weight:900; color:#0f172a; margin-top:6px;">${escHtml(newStage.name)}</div>
+        <div style="font-size:12px; font-weight:800; color:#2563eb; margin:3px 0 8px;">${escHtml(newStage.skill)}</div>
+        <p style="font-size:13px; color:#475569; margin-bottom:14px;">${escHtml(newStage.desc)}</p>
+        <button class="btn-primary" style="width:100%;" onclick="closeModal('modal-popup')">やったー！冒険をつづける！</button>
+      `;
+      openModal('modal-popup');
+    }
+
+    function showDownPopup() {
+      const lv = getLevel();
+      const stage = getStageForLevel(lv);
+      const box = document.getElementById('popup-content');
+      box.innerHTML = `
+        <div style="background:#fee2e2; color:#dc2626; font-size:12px; font-weight:900; padding:4px 12px; border-radius:999px; display:inline-block; margin-bottom:8px;">
+          💥 HPが 0 になってしまった！
+        </div>
+        <h2 style="font-size:20px; font-weight:900; color:#7f1d1d; margin-bottom:8px;">ヒーローが力つきた…</h2>
+        <div style="margin:6px auto;">${renderHeroSVG(stage.stage, true, 88)}</div>
+        <p style="font-size:13px; color:#475569; margin:8px 0 14px;">回復してすぐに再チャレンジしよう！</p>
+        <button class="btn-primary" style="width:100%; background:linear-gradient(135deg,#16a34a,#15803d);" onclick="restoreFullHp(); closeModal('modal-popup');">
+          💊 ヒーローHP全回復して復活！
+        </button>
+      `;
+      openModal('modal-popup');
+    }
+
+    function debugAddXp() {
+      const oldLv = getLevel();
+      state.xp += XP_PER_LV;
+      saveState();
+      closeModal('modal-settings');
+      if (quiz) renderQuizScreen(); else goHome();
+      showLevelUpPopup(oldLv, getLevel());
+    }
+
+    function restoreFullHp() {
+      state.hp = MAX_HP;
+      saveState();
+      closeModal('modal-settings');
+      showToast('ヒーローのHPが全回復しました！♥×5');
+      if (quiz) renderQuizScreen(); else goHome();
+    }
+
+    function confirmResetProgress() {
+      state = { ...DEFAULT_STATE };
+      saveState();
+      closeModal('modal-settings');
+      showToast('データをリセットしました（Lv.1からスタート）');
+      goHome();
+    }
+
+    /* =========================================================================
+       13. HTML ESCAPING UTILITIES & INITIALIZATION
+       ========================================================================= */
+    function escHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escAttr(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/\\/g, '\\\\')
+        .replace(/'/g, "\\'")
+        .replace(/"/g, '&quot;');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateHeaderButtons();
+      goHome();
+    });
+  </script>
+</body>
+</html>
